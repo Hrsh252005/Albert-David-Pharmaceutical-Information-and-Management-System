@@ -3,10 +3,52 @@
 {% block title %}Home | Albert David PIMS{% endblock %}
 
 {% block content %}
-<div class="p-5 mb-4 bg-light rounded-3 border">
-    <h1 class="display-5 fw-bold">Albert David PIMS</h1>
-    <p class="col-md-8 fs-4">
-        Centralized platform for pharmaceutical product information, healthcare services, customer enquiries, and distributor management.
-    </p>
-</div>
+<section class="hero-section py-5">
+    <div class="container py-4">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3">Albert David Pharmaceutical Information &amp; Management System</h1>
+                <p class="lead mb-4">
+                    Explore our pharmaceutical formulations, healthcare services, and company activities, or reach out directly for customer and distributor enquiries.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'service_list' %}" class="btn btn-light btn-lg fw-semibold">Explore Services</a>
+                    <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg">Submit Enquiry</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">About the Company</h5>
+                    <p class="card-text text-muted">Learn about our mission, quality commitment, and operational focus.</p>
+                    <a href="{% url 'about' %}" class="btn btn-sm btn-outline-primary">Read More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Healthcare Services</h5>
+                    <p class="card-text text-muted">Review manufacturing, testing, distribution, and regulatory capabilities.</p>
+                    <a href="{% url 'service_list' %}" class="btn btn-sm btn-outline-primary">View Services</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Company Activities</h5>
+                    <p class="card-text text-muted">Stay updated on audits, partner meets, and team initiatives.</p>
+                    <a href="{% url 'activities' %}" class="btn btn-sm btn-outline-primary">See Activities</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

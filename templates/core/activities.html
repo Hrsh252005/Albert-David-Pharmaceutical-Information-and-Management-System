@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Company Activities | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header py-4">
+    <div class="container">
+        <h1 class="fw-bold mb-1">Company Activities</h1>
+        <p class="text-muted mb-0">Updates, quality initiatives, and partner engagements.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        {% for activity in activities %}
+        <div class="col-md-4">
+            <div class="card h-100 card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <span class="badge bg-primary mb-2">{{ activity.category }}</span>
+                    <h5 class="card-title fw-bold">{{ activity.title }}</h5>
+                    <p class="card-text text-muted mb-0">{{ activity.summary }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

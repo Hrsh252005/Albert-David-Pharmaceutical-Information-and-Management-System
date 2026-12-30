@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Healthcare Services | Albert David PIMS{% endblock %}
+
+{% block content %}
+<section class="page-header py-4">
+    <div class="container">
+        <h1 class="fw-bold mb-1">Healthcare Services</h1>
+        <p class="text-muted mb-0">Operational capabilities supporting quality healthcare delivery.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4">
+        {% for service in services %}
+        <div class="col-md-6">
+            <div class="card h-100 card-hover border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ service.title }}</h5>
+                    <p class="card-text text-muted mb-0">{{ service.description }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+        <p class="text-muted mb-2">Have a question about our capabilities or partnerships?</p>
+        <a href="{% url 'contact' %}" class="btn btn-primary">Submit an Enquiry</a>
+    </div>
+</section>
+{% endblock %}

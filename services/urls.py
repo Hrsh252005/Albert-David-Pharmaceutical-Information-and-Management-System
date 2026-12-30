@@ -1,4 +1,6 @@
 from django.urls import path
+from . import views
+
 urlpatterns = [
-    # Add routes here later
+    path('', views.service_list, name='service_list'),
 ]
