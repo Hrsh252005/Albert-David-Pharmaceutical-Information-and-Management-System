@@ -3,26 +3,60 @@
 {% block title %}Company Activities | Albert David PIMS{% endblock %}
 
 {% block content %}
-<section class="page-header py-4">
-    <div class="container">
-        <h1 class="fw-bold mb-1">Company Activities</h1>
-        <p class="text-muted mb-0">Updates, quality initiatives, and partner engagements.</p>
+<section class="page-header">
+    <div class="container reveal-up">
+        <span class="eyebrow-label">Operations &amp; Initiatives</span>
+        <h1 class="page-header-title">Company Activities</h1>
+        <p class="text-charcoal opacity-75 mb-0">
+            Ongoing quality assurance reviews, clinical training programs, and partner alignment sessions.
+        </p>
     </div>
 </section>
 
-<section class="container py-5">
-    <div class="row g-4">
-        {% for activity in activities %}
-        <div class="col-md-4">
-            <div class="card h-100 card-hover border-0 shadow-sm">
-                <div class="card-body">
-                    <span class="badge bg-primary mb-2">{{ activity.category }}</span>
-                    <h5 class="card-title fw-bold">{{ activity.title }}</h5>
-                    <p class="card-text text-muted mb-0">{{ activity.summary }}</p>
+<section class="section-py section-white">
+    <div class="container">
+        <div class="bento-grid">
+            {% for activity in activities %}
+            <article class="{% if forloop.first %}bento-span-12{% else %}bento-span-6{% endif %} reveal-up">
+                <div class="surface-card-ice">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="badge-teal">{{ activity.category }}</span>
+                        {% if forloop.counter == 1 %}
+                            <i data-lucide="shield-check" class="lucide-teal"></i>
+                        {% elif forloop.counter == 2 %}
+                            <i data-lucide="graduation-cap" class="lucide-teal"></i>
+                        {% else %}
+                            <i data-lucide="handshake" class="lucide-teal"></i>
+                        {% endif %}
+                    </div>
+                    <h2 class="h4 mb-3">{{ activity.title }}</h2>
+                    <p class="text-charcoal opacity-75 mb-0">{{ activity.summary }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-py section-ice">
+    <div class="container">
+        <div class="surface-card reveal-up">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-8">
+                    <span class="eyebrow-label">Distributor &amp; Team Updates</span>
+                    <h2 class="h3 mb-2">Interested in Upcoming Partner Sessions?</h2>
+                    <p class="text-charcoal opacity-75 mb-0">
+                        Contact our coordination desk to request schedules for regional distributor meets and product briefings.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'contact' %}" class="btn-teal">
+                        <span>Contact Coordination Desk</span>
+                        <i data-lucide="arrow-right" style="width: 17px; height: 17px;"></i>
+                    </a>
                 </div>
             </div>
         </div>
-        {% endfor %}
     </div>
 </section>
 {% endblock %}

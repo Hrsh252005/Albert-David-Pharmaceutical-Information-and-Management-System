@@ -3,30 +3,66 @@
 {% block title %}Healthcare Services | Albert David PIMS{% endblock %}
 
 {% block content %}
-<section class="page-header py-4">
-    <div class="container">
-        <h1 class="fw-bold mb-1">Healthcare Services</h1>
-        <p class="text-muted mb-0">Operational capabilities supporting quality healthcare delivery.</p>
+<section class="page-header">
+    <div class="container reveal-up">
+        <span class="eyebrow-label">Clinical &amp; Operational Capabilities</span>
+        <h1 class="page-header-title">Healthcare Services</h1>
+        <p class="text-charcoal opacity-75 mb-0">
+            End-to-end manufacturing, analytical testing, supply chain logistics, and regulatory support.
+        </p>
     </div>
 </section>
 
-<section class="container py-5">
-    <div class="row g-4">
-        {% for service in services %}
-        <div class="col-md-6">
-            <div class="card h-100 card-hover border-0 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title fw-bold">{{ service.title }}</h5>
-                    <p class="card-text text-muted mb-0">{{ service.description }}</p>
+<section class="section-py section-white">
+    <div class="container">
+        <div class="bento-grid">
+            {% for service in services %}
+            <article class="{% if forloop.first or forloop.last %}bento-span-7{% else %}bento-span-5{% endif %} reveal-up">
+                <div class="surface-card-ice justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-tile mb-0">
+                                {% if forloop.counter == 1 %}
+                                    <i data-lucide="factory" class="lucide-teal"></i>
+                                {% elif forloop.counter == 2 %}
+                                    <i data-lucide="flask-conical" class="lucide-teal"></i>
+                                {% elif forloop.counter == 3 %}
+                                    <i data-lucide="truck" class="lucide-teal"></i>
+                                {% else %}
+                                    <i data-lucide="clipboard-check" class="lucide-teal"></i>
+                                {% endif %}
+                            </div>
+                            <span class="badge-ice">0{{ forloop.counter }}</span>
+                        </div>
+                        <h2 class="h4 mb-3">{{ service.title }}</h2>
+                        <p class="text-charcoal opacity-75 mb-0">{{ service.description }}</p>
+                    </div>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section-py section-ice">
+    <div class="container">
+        <div class="surface-card reveal-up">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-8">
+                    <span class="eyebrow-label">Enquiries &amp; Partnerships</span>
+                    <h2 class="h3 mb-2">Need Detailed Service Specifications?</h2>
+                    <p class="text-charcoal opacity-75 mb-0">
+                        Reach out to our coordination team for batch documentation, quality certifications, or distributor onboarding.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'contact' %}" class="btn-teal">
+                        <span>Submit an Enquiry</span>
+                        <i data-lucide="arrow-up-right" style="width: 17px; height: 17px;"></i>
+                    </a>
                 </div>
             </div>
         </div>
-        {% endfor %}
-    </div>
-
-    <div class="text-center mt-5">
-        <p class="text-muted mb-2">Have a question about our capabilities or partnerships?</p>
-        <a href="{% url 'contact' %}" class="btn btn-primary">Submit an Enquiry</a>
     </div>
 </section>
 {% endblock %}

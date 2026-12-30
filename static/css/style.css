@@ -1,18 +1,517 @@
+/* ==========================================================================
+   Albert David PIMS — Design System (60-30-10 Rule)
+   60%: #FFFFFF / Ice Mist (#D4DDE2 at 35% or solid #D4DDE2)
+   30%: Surface Cards (#FFFFFF on Ice Mist, or rgba(212,221,226,0.4) on #FFFFFF)
+   10%: Slate Teal (#5C7E8F, hover #486574)
+   Typography: #1E293B (main), #5C7E8F (accent), #A2A2A2 (muted/borders)
+   ========================================================================== */
+
+:root {
+    --bg-white: #FFFFFF;
+    --ice-mist: #D4DDE2;
+    --ice-mist-soft: rgba(212, 221, 226, 0.35);
+    --ice-mist-card: rgba(212, 221, 226, 0.40);
+    --muted-silver: #A2A2A2;
+    --muted-silver-border: rgba(162, 162, 162, 0.40);
+    --slate-teal: #5C7E8F;
+    --slate-teal-hover: #486574;
+    --slate-teal-soft: rgba(92, 126, 143, 0.12);
+    --deep-charcoal: #1E293B;
+    --shadow-soft: 0 8px 24px rgba(92, 126, 143, 0.08);
+    --shadow-hover: 0 14px 32px rgba(92, 126, 143, 0.14);
+    --radius-card: 16px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--deep-charcoal);
+    background-color: var(--bg-white);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.font-heading {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 700;
+    color: var(--deep-charcoal);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+h3, h4, h5, h6 {
+    font-weight: 600;
+}
+
+p {
+    max-width: 65ch;
+}
+
+.measure-narrow {
+    max-width: 58ch;
+}
+
+.text-charcoal {
+    color: var(--deep-charcoal) !important;
+}
+
+.text-accent {
+    color: var(--slate-teal) !important;
+}
+
+.text-muted-silver {
+    color: var(--muted-silver) !important;
+}
+
+.eyebrow-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate-teal);
+    margin-bottom: 0.75rem;
+}
+
+/* ==========================================================================
+   Sticky Translucent Navbar (Frosted Glass)
+   ========================================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--ice-mist);
+}
+
+.navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    gap: 1.5rem;
+}
+
+.brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--deep-charcoal);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+}
+
+.brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: var(--slate-teal);
+    color: var(--bg-white);
+}
+
+.brand-badge svg {
+    color: var(--bg-white) !important;
+    width: 20px;
+    height: 20px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-link-item {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--deep-charcoal);
+    text-decoration: none;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link-item:hover {
+    color: var(--slate-teal);
+    background-color: var(--ice-mist-soft);
+}
+
+.nav-link-item.active {
+    color: var(--slate-teal);
+    background-color: var(--slate-teal-soft);
+    font-weight: 600;
+}
+
+.mobile-menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--ice-mist);
+    background-color: var(--bg-white);
+    color: var(--deep-charcoal);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mobile-menu-toggle:hover {
+    border-color: var(--slate-teal);
+    background-color: var(--ice-mist-soft);
+}
+
+@media (max-width: 991.98px) {
+    .mobile-menu-toggle {
+        display: inline-flex;
+    }
+
+    .nav-drawer {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--ice-mist);
+        padding: 1rem 1.25rem 1.5rem;
+        box-shadow: var(--shadow-soft);
+        display: none;
+    }
+
+    .nav-drawer.is-open {
+        display: block;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .nav-link-item {
+        padding: 0.7rem 0.9rem;
+    }
+}
+
+/* ==========================================================================
+   Buttons & Badges (10% Slate Teal Accent)
+   ========================================================================== */
+
+.btn-teal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--slate-teal);
+    color: var(--bg-white);
+    border: 1px solid var(--slate-teal);
+    border-radius: 12px;
+    padding: 0.75rem 1.4rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-teal:hover {
+    background-color: var(--slate-teal-hover);
+    border-color: var(--slate-teal-hover);
+    color: var(--bg-white);
+    transform: translateY(-2px);
+}
+
+.btn-teal-sm {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.875rem;
+    border-radius: 10px;
+}
+
+.btn-outline-slate {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--bg-white);
+    color: var(--deep-charcoal);
+    border: 1px solid var(--muted-silver-border);
+    border-radius: 12px;
+    padding: 0.75rem 1.4rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-outline-slate:hover {
+    border-color: var(--slate-teal);
+    color: var(--slate-teal);
+    background-color: var(--ice-mist-soft);
+    transform: translateY(-2px);
+}
+
+.badge-teal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--slate-teal);
+    color: var(--bg-white);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.badge-ice {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    background-color: var(--ice-mist-soft);
+    border: 1px solid var(--ice-mist);
+    color: var(--slate-teal);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Sections & Generous Whitespace (py-20 / 80px+)
+   ========================================================================== */
+
+.section-py {
+    padding: 5.5rem 0;
+}
+
+.section-white {
+    background-color: var(--bg-white);
+}
+
+.section-ice {
+    background-color: var(--ice-mist-soft);
+}
+
+.section-banner-ice {
+    background-color: var(--ice-mist);
+}
+
 .hero-section {
-    background: linear-gradient(135deg, #0d6efd 0%, #084298 100%);
-    color: #ffffff;
+    padding: 5.5rem 0 5rem;
+    background: linear-gradient(180deg, var(--bg-white) 0%, var(--ice-mist-soft) 100%);
+    border-bottom: 1px solid var(--ice-mist);
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 4.5vw, 3.125rem);
+    line-height: 1.12;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
 }
 
 .page-header {
-    background-color: #f8f9fa;
-    border-bottom: 1px solid #dee2e6;
+    padding: 4.5rem 0 3.75rem;
+    background-color: var(--ice-mist-soft);
+    border-bottom: 1px solid var(--ice-mist);
 }
 
-.card-hover {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+.page-header-title {
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    margin-bottom: 0.75rem;
 }
 
-.card-hover:hover {
+/* ==========================================================================
+   Surface Cards & Depth
+   ========================================================================== */
+
+.surface-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--ice-mist);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.surface-card-ice {
+    background-color: var(--ice-mist-card);
+    border: 1px solid var(--muted-silver-border);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.surface-card:hover,
+.surface-card-ice:hover {
     transform: translateY(-4px);
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--slate-teal);
+}
+
+.icon-tile {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background-color: var(--bg-white);
+    border: 1px solid var(--ice-mist);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    flex-shrink: 0;
+}
+
+.section-white .surface-card-ice .icon-tile {
+    background-color: var(--bg-white);
+}
+
+.section-ice .surface-card .icon-tile {
+    background-color: var(--ice-mist-soft);
+}
+
+.lucide-teal {
+    color: var(--slate-teal);
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.9;
+}
+
+.lucide-silver {
+    color: var(--muted-silver);
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.8;
+}
+
+/* ==========================================================================
+   Asymmetrical Bento Grids
+   ========================================================================== */
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.bento-span-12 { grid-column: span 12; }
+.bento-span-8  { grid-column: span 8; }
+.bento-span-7  { grid-column: span 7; }
+.bento-span-6  { grid-column: span 6; }
+.bento-span-5  { grid-column: span 5; }
+.bento-span-4  { grid-column: span 4; }
+
+@media (max-width: 991.98px) {
+    .bento-span-8,
+    .bento-span-7,
+    .bento-span-6,
+    .bento-span-5,
+    .bento-span-4 {
+        grid-column: span 12;
+    }
+
+    .section-py {
+        padding: 4rem 0;
+    }
+
+    .hero-section {
+        padding: 4rem 0 3.5rem;
+    }
+}
+
+.divider-silver {
+    border: 0;
+    border-top: 1px solid var(--muted-silver-border);
+    margin: 1.5rem 0;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+    background-color: var(--ice-mist);
+    border-top: 1px solid var(--muted-silver-border);
+    padding: 4rem 0 2.5rem;
+    margin-top: auto;
+}
+
+.footer-link {
+    color: var(--deep-charcoal);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: var(--slate-teal);
+}
+
+/* ==========================================================================
+   Scroll-Reveal Fade-Up Animations
+   ========================================================================== */
+
+.reveal-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-up {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .surface-card,
+    .surface-card-ice,
+    .btn-teal,
+    .btn-outline-slate {
+        transition: none;
+    }
 }

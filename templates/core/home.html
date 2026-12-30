@@ -3,49 +3,180 @@
 {% block title %}Home | Albert David PIMS{% endblock %}
 
 {% block content %}
-<section class="hero-section py-5">
-    <div class="container py-4">
-        <div class="row align-items-center">
-            <div class="col-lg-8">
-                <h1 class="display-5 fw-bold mb-3">Albert David Pharmaceutical Information &amp; Management System</h1>
-                <p class="lead mb-4">
-                    Explore our pharmaceutical formulations, healthcare services, and company activities, or reach out directly for customer and distributor enquiries.
+<!-- Hero Section (60% White -> Ice Mist gradient) -->
+<section class="hero-section">
+    <div class="container">
+        <div class="bento-grid align-items-center">
+            <div class="bento-span-7 reveal-up">
+                <span class="eyebrow-label">
+                    <i data-lucide="shield-check" class="lucide-teal" style="width: 16px; height: 16px;"></i>
+                    <span>Pharmaceutical Information &amp; Management</span>
+                </span>
+                <h1 class="hero-title">
+                    Precision Healthcare Information, <span class="text-accent">Built for Trust.</span>
+                </h1>
+                <p class="fs-5 text-charcoal opacity-75 mb-4 measure-narrow">
+                    Explore Albert David's GMP-aligned formulations, analytical healthcare services, and partner operations through a unified digital portal for clinicians, distributors, and patients.
                 </p>
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="{% url 'service_list' %}" class="btn btn-light btn-lg fw-semibold">Explore Services</a>
-                    <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg">Submit Enquiry</a>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{% url 'service_list' %}" class="btn-teal">
+                        <span>Explore Healthcare Services</span>
+                        <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                    </a>
+                    <a href="{% url 'contact' %}" class="btn-outline-slate">
+                        <i data-lucide="message-square" class="lucide-teal" style="width: 18px; height: 18px;"></i>
+                        <span>Submit an Enquiry</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Asymmetrical Hero Highlight Card -->
+            <div class="bento-span-5 reveal-up">
+                <div class="surface-card">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="badge-ice">Operational Overview</span>
+                        <i data-lucide="activity" class="lucide-teal"></i>
+                    </div>
+                    <h2 class="h4 mb-3">Centralized Clinical &amp; Supply Coordination</h2>
+                    <p class="text-charcoal opacity-75 mb-4">
+                        Structured documentation, verified batch testing, and transparent distributor scheduling in one reliable system.
+                    </p>
+                    <hr class="divider-silver mt-0 mb-3">
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="font-heading fs-4 text-accent">GMP</div>
+                            <div class="small text-muted-silver">Quality Protocols</div>
+                        </div>
+                        <div class="col-6">
+                            <div class="font-heading fs-4 text-accent">24/7</div>
+                            <div class="small text-muted-silver">Information Access</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
 
-<section class="container py-5">
-    <div class="row g-4">
-        <div class="col-md-4">
-            <div class="card h-100 card-hover border-0 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title fw-bold">About the Company</h5>
-                    <p class="card-text text-muted">Learn about our mission, quality commitment, and operational focus.</p>
-                    <a href="{% url 'about' %}" class="btn btn-sm btn-outline-primary">Read More</a>
-                </div>
-            </div>
+<!-- Asymmetrical Bento Grid Feature Section (White Background, Ice Mist Cards) -->
+<section class="section-py section-white">
+    <div class="container">
+        <div class="mb-5 reveal-up">
+            <span class="eyebrow-label">Core Platform Pillars</span>
+            <h2 class="display-6 mb-3">Everything Partners &amp; Patients Need</h2>
+            <p class="text-charcoal opacity-75 mb-0">
+                Navigate our corporate background, clinical service capabilities, and ongoing quality initiatives without friction.
+            </p>
         </div>
-        <div class="col-md-4">
-            <div class="card h-100 card-hover border-0 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title fw-bold">Healthcare Services</h5>
-                    <p class="card-text text-muted">Review manufacturing, testing, distribution, and regulatory capabilities.</p>
-                    <a href="{% url 'service_list' %}" class="btn btn-sm btn-outline-primary">View Services</a>
+
+        <div class="bento-grid">
+            <!-- Wide Featured Bento Card (8 cols) -->
+            <article class="bento-span-8 reveal-up">
+                <div class="surface-card-ice justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-tile mb-0">
+                                <i data-lucide="microscope" class="lucide-teal"></i>
+                            </div>
+                            <span class="badge-teal">Featured Capability</span>
+                        </div>
+                        <h3 class="h3 mb-3">Healthcare Services &amp; Analytical Quality</h3>
+                        <p class="text-charcoal opacity-75 mb-4">
+                            From sterile pharmaceutical manufacturing to raw-material assay verification and regulatory dossier support, every workflow follows strict compliance standards.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="{% url 'service_list' %}" class="btn-teal btn-teal-sm">
+                            <span>View Healthcare Services</span>
+                            <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                        </a>
+                    </div>
                 </div>
-            </div>
+            </article>
+
+            <!-- Tall Side Bento Card (4 cols) -->
+            <article class="bento-span-4 reveal-up">
+                <div class="surface-card-ice justify-content-between">
+                    <div>
+                        <div class="icon-tile">
+                            <i data-lucide="building-2" class="lucide-teal"></i>
+                        </div>
+                        <h3 class="h4 mb-3">About the Company</h3>
+                        <p class="text-charcoal opacity-75 mb-4">
+                            Discover our heritage, leadership principles, and commitment to accessible, safe therapeutics.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="{% url 'about' %}" class="btn-outline-slate btn-teal-sm">
+                            <span>Read Our Story</span>
+                            <i data-lucide="chevron-right" class="lucide-teal" style="width: 16px; height: 16px;"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Bottom Left Card (5 cols) -->
+            <article class="bento-span-5 reveal-up">
+                <div class="surface-card-ice justify-content-between">
+                    <div>
+                        <div class="icon-tile">
+                            <i data-lucide="calendar-check" class="lucide-teal"></i>
+                        </div>
+                        <h3 class="h4 mb-3">Company Activities</h3>
+                        <p class="text-charcoal opacity-75 mb-4">
+                            Follow internal quality audits, medical representative training workshops, and quarterly distributor meets.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="{% url 'activities' %}" class="btn-outline-slate btn-teal-sm">
+                            <span>See Recent Activities</span>
+                            <i data-lucide="chevron-right" class="lucide-teal" style="width: 16px; height: 16px;"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Bottom Right Wide Card (7 cols) -->
+            <article class="bento-span-7 reveal-up">
+                <div class="surface-card-ice justify-content-between">
+                    <div>
+                        <div class="icon-tile">
+                            <i data-lucide="headset" class="lucide-teal"></i>
+                        </div>
+                        <h3 class="h4 mb-3">Customer &amp; Distributor Enquiry Desk</h3>
+                        <p class="text-charcoal opacity-75 mb-4">
+                            Have questions regarding formulation availability, regional distribution partnerships, or product documentation? Connect directly with our coordination team.
+                        </p>
+                    </div>
+                    <div>
+                        <a href="{% url 'contact' %}" class="btn-teal btn-teal-sm">
+                            <span>Contact Support Desk</span>
+                            <i data-lucide="arrow-up-right" style="width: 16px; height: 16px;"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
         </div>
-        <div class="col-md-4">
-            <div class="card h-100 card-hover border-0 shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title fw-bold">Company Activities</h5>
-                    <p class="card-text text-muted">Stay updated on audits, partner meets, and team initiatives.</p>
-                    <a href="{% url 'activities' %}" class="btn btn-sm btn-outline-primary">See Activities</a>
+    </div>
+</section>
+
+<!-- Soft Ice Mist Banner CTA -->
+<section class="section-py section-ice">
+    <div class="container">
+        <div class="surface-card reveal-up">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-8">
+                    <span class="eyebrow-label">Partner With Us</span>
+                    <h2 class="h2 mb-2">Ready to Discuss Formulations or Distribution?</h2>
+                    <p class="text-charcoal opacity-75 mb-0">
+                        Our team responds to healthcare providers, institutional buyers, and regional distributors with clear technical and supply details.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{% url 'contact' %}" class="btn-teal">
+                        <span>Get in Touch</span>
+                        <i data-lucide="send" style="width: 17px; height: 17px;"></i>
+                    </a>
                 </div>
             </div>
         </div>

@@ -3,38 +3,110 @@
 {% block title %}About the Company | Albert David PIMS{% endblock %}
 
 {% block content %}
-<section class="page-header py-4">
-    <div class="container">
-        <h1 class="fw-bold mb-1">About the Company</h1>
-        <p class="text-muted mb-0">Centralized pharmaceutical information and partner communication.</p>
+<section class="page-header">
+    <div class="container reveal-up">
+        <span class="eyebrow-label">Corporate Profile</span>
+        <h1 class="page-header-title">About the Company</h1>
+        <p class="text-charcoal opacity-75 mb-0">
+            Centralized pharmaceutical information, manufacturing discipline, and transparent partner communication.
+        </p>
     </div>
 </section>
 
-<section class="container py-5">
-    <div class="row g-4 align-items-center">
-        <div class="col-lg-7">
-            <h2 class="h4 fw-bold mb-3">Who We Are</h2>
-            <p>
-                Albert David PIMS is a unified web platform designed to share clear, structured information about pharmaceutical products, healthcare services, and ongoing company operations.
-            </p>
-            <p class="text-muted">
-                Customers can browse service and product offerings and submit enquiries, distributors can access business-relevant updates, and administrators maintain accurate records from a single portal.
-            </p>
-            <div class="mt-4 d-flex flex-wrap gap-2">
-                <a href="{% url 'service_list' %}" class="btn btn-primary">Explore Healthcare Services</a>
-                <a href="{% url 'contact' %}" class="btn btn-outline-secondary">Contact Us</a>
-            </div>
+<section class="section-py section-white">
+    <div class="container">
+        <div class="bento-grid">
+            <!-- Main Narrative (7 cols) -->
+            <article class="bento-span-7 reveal-up">
+                <div class="surface-card-ice">
+                    <span class="eyebrow-label">Who We Are</span>
+                    <h2 class="h3 mb-3">A Unified Platform for Pharmaceutical Clarity</h2>
+                    <p class="text-charcoal opacity-75 mb-3">
+                        Albert David PIMS brings together structured product knowledge, healthcare service capabilities, and operational updates in one accessible web portal.
+                    </p>
+                    <p class="text-charcoal opacity-75 mb-4">
+                        Healthcare professionals and customers can review service offerings and submit enquiries, while authorized distributors and internal teams stay aligned on quality standards and supply schedules.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 mt-auto pt-2">
+                        <a href="{% url 'service_list' %}" class="btn-teal btn-teal-sm">
+                            <span>Explore Healthcare Services</span>
+                            <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                        </a>
+                        <a href="{% url 'contact' %}" class="btn-outline-slate btn-teal-sm">
+                            <span>Contact Our Team</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Core Pillars (5 cols) -->
+            <aside class="bento-span-5 reveal-up">
+                <div class="surface-card-ice">
+                    <div class="icon-tile">
+                        <i data-lucide="layers" class="lucide-teal"></i>
+                    </div>
+                    <h3 class="h4 mb-3">Core Operational Pillars</h3>
+                    <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                        <li class="d-flex align-items-start gap-2">
+                            <i data-lucide="check-circle-2" class="lucide-teal mt-1" style="width: 18px; height: 18px; flex-shrink: 0;"></i>
+                            <span>Transparent product and healthcare service documentation</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i data-lucide="check-circle-2" class="lucide-teal mt-1" style="width: 18px; height: 18px; flex-shrink: 0;"></i>
+                            <span>Reliable distributor coordination and supply visibility</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i data-lucide="check-circle-2" class="lucide-teal mt-1" style="width: 18px; height: 18px; flex-shrink: 0;"></i>
+                            <span>Strict GMP quality assurance and compliance tracking</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <i data-lucide="check-circle-2" class="lucide-teal mt-1" style="width: 18px; height: 18px; flex-shrink: 0;"></i>
+                            <span>Responsive customer and institutional enquiry support</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
         </div>
-        <div class="col-lg-5">
-            <div class="p-4 bg-light rounded border">
-                <h5 class="fw-bold mb-3">Core Pillars</h5>
-                <ul class="mb-0">
-                    <li class="mb-2">Transparent product and service details</li>
-                    <li class="mb-2">Reliable distributor coordination</li>
-                    <li class="mb-2">Structured quality and compliance focus</li>
-                    <li>Fast enquiry handling and support</li>
-                </ul>
-            </div>
+    </div>
+</section>
+
+<!-- Mission & Values Band (Ice Mist Background, White Cards) -->
+<section class="section-py section-ice">
+    <div class="container">
+        <div class="bento-grid">
+            <article class="bento-span-4 reveal-up">
+                <div class="surface-card">
+                    <div class="icon-tile">
+                        <i data-lucide="heart-pulse" class="lucide-teal"></i>
+                    </div>
+                    <h3 class="h5 mb-2">Patient-First Quality</h3>
+                    <p class="text-charcoal opacity-75 mb-0">
+                        Every formulation is backed by rigorous analytical testing and validated production controls.
+                    </p>
+                </div>
+            </article>
+            <article class="bento-span-4 reveal-up">
+                <div class="surface-card">
+                    <div class="icon-tile">
+                        <i data-lucide="truck" class="lucide-teal"></i>
+                    </div>
+                    <h3 class="h5 mb-2">Dependable Distribution</h3>
+                    <p class="text-charcoal opacity-75 mb-0">
+                        Structured logistics ensure clinics, hospitals, and regional partners receive timely stock.
+                    </p>
+                </div>
+            </article>
+            <article class="bento-span-4 reveal-up">
+                <div class="surface-card">
+                    <div class="icon-tile">
+                        <i data-lucide="file-check-2" class="lucide-teal"></i>
+                    </div>
+                    <h3 class="h5 mb-2">Regulatory Integrity</h3>
+                    <p class="text-charcoal opacity-75 mb-0">
+                        Clear compliance dossiers and audit-ready records support every partner engagement.
+                    </p>
+                </div>
+            </article>
         </div>
     </div>
 </section>

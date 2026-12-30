@@ -3,31 +3,81 @@
 {% block title %}Contact Us | Albert David PIMS{% endblock %}
 
 {% block content %}
-<section class="page-header py-4">
-    <div class="container">
-        <h1 class="fw-bold mb-1">Contact &amp; Enquiries</h1>
-        <p class="text-muted mb-0">Reach out to our team for product information, services, or distributor support.</p>
+<section class="page-header">
+    <div class="container reveal-up">
+        <span class="eyebrow-label">Direct Communication</span>
+        <h1 class="page-header-title">Contact &amp; Enquiries</h1>
+        <p class="text-charcoal opacity-75 mb-0">
+            Reach our support and coordination desk for product information, healthcare services, or distributor enquiries.
+        </p>
     </div>
 </section>
 
-<section class="container py-5">
-    <div class="row g-4">
-        <div class="col-lg-5">
-            <div class="p-4 bg-light rounded border h-100">
-                <h5 class="fw-bold mb-3">Contact Details</h5>
-                <p class="mb-2"><strong>Email:</strong> info@albertdavidpims.com</p>
-                <p class="mb-2"><strong>Phone:</strong> +91 00000 00000</p>
-                <p class="mb-0"><strong>Hours:</strong> Monday – Saturday, 9:00 AM – 6:00 PM</p>
-            </div>
-        </div>
-        <div class="col-lg-7">
-            <div class="p-4 border rounded shadow-sm">
-                <h5 class="fw-bold mb-3">Enquiry Desk</h5>
-                <p class="text-muted">
-                    Full database-backed enquiry submission will be connected in the Enquiries module. For now, use the details on the left to reach our team directly.
-                </p>
-                <a href="{% url 'home' %}" class="btn btn-outline-primary">Back to Home</a>
-            </div>
+<section class="section-py section-white">
+    <div class="container">
+        <div class="bento-grid">
+            <!-- Contact Details Card (5 cols) -->
+            <aside class="bento-span-5 reveal-up">
+                <div class="surface-card-ice">
+                    <div class="icon-tile">
+                        <i data-lucide="phone-call" class="lucide-teal"></i>
+                    </div>
+                    <h2 class="h4 mb-3">Contact Details</h2>
+                    <p class="text-charcoal opacity-75 mb-4">
+                        Our team is available during standard business hours to assist clinicians, buyers, and partners.
+                    </p>
+                    <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                        <li class="d-flex align-items-center gap-3">
+                            <i data-lucide="mail" class="lucide-teal" style="width: 18px; height: 18px;"></i>
+                            <div>
+                                <div class="small text-muted-silver">Email</div>
+                                <div class="fw-medium">info@albertdavidpims.com</div>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-center gap-3">
+                            <i data-lucide="phone" class="lucide-teal" style="width: 18px; height: 18px;"></i>
+                            <div>
+                                <div class="small text-muted-silver">Telephone</div>
+                                <div class="fw-medium">+91 33 2248 0000</div>
+                            </div>
+                        </li>
+                        <li class="d-flex align-items-center gap-3">
+                            <i data-lucide="clock" class="lucide-teal" style="width: 18px; height: 18px;"></i>
+                            <div>
+                                <div class="small text-muted-silver">Operating Hours</div>
+                                <div class="fw-medium">Monday – Saturday, 9:00 AM – 6:00 PM</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Enquiry Desk Card (7 cols) -->
+            <article class="bento-span-7 reveal-up">
+                <div class="surface-card-ice justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="icon-tile mb-0">
+                                <i data-lucide="inbox" class="lucide-teal"></i>
+                            </div>
+                            <span class="badge-ice">Enquiry Desk</span>
+                        </div>
+                        <h2 class="h4 mb-3">Submit an Enquiry</h2>
+                        <p class="text-charcoal opacity-75 mb-4">
+                            The database-backed enquiry submission form will be connected in the upcoming Enquiries module. Meanwhile, please reach our coordination team directly via email or telephone for immediate assistance with product dossiers or distributor onboarding.
+                        </p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="mailto:info@albertdavidpims.com" class="btn-teal btn-teal-sm">
+                            <i data-lucide="mail" style="width: 16px; height: 16px;"></i>
+                            <span>Email Enquiry Desk</span>
+                        </a>
+                        <a href="{% url 'service_list' %}" class="btn-outline-slate btn-teal-sm">
+                            <span>Review Healthcare Services</span>
+                        </a>
+                    </div>
+                </div>
+            </article>
         </div>
     </div>
 </section>
